@@ -9,11 +9,10 @@
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 </div>
 
-Sistema de información para estudiantes y personal del Departamento de Estudios Multidisciplinarios (DEM) de la Universidad de Guanajuato, sede Yuriria. Centraliza el contacto y la ubicación de docentes y coordinadores, los servicios del DEM con sus horarios, responsables y requisitos, y accesos rápidos a páginas universitarias.
+Sistema de información para estudiantes y personal del Departamento de Estudios Multidisciplinarios (DEM) de la Universidad de Guanajuato, sede Yuriria, desarrollado en la materia de Desarrollo de Software. Centraliza el contacto y la ubicación de docentes y coordinadores, los servicios del DEM con sus horarios, responsables y requisitos, y accesos rápidos a páginas universitarias.
 
 ---
 
@@ -30,6 +29,10 @@ Muchos estudiantes no sabían cómo comunicarse con sus docentes, dónde encontr
 - Enlaces rápidos a páginas universitarias.
 - Panel de administración con inicio de sesión para gestionar docentes, coordinadores, servicios, cubículos e imágenes.
 
+## Capturas
+
+![Pantalla de inicio de Helping Bee](docs/inicio.png)
+
 ## Tecnologías
 
 | Capa | Herramientas |
@@ -39,7 +42,7 @@ Muchos estudiantes no sabían cómo comunicarse con sus docentes, dónde encontr
 | Base de datos | MySQL |
 | Dependencias | Composer: `vlucas/phpdotenv`, `firebase/php-jwt` y `cloudinary/cloudinary_php` |
 | Imágenes | Cloudinary |
-| Infraestructura | Docker (PHP 8.2) y despliegue en Railway |
+| Despliegue | Railway (el repositorio incluye un `dockerfile` de PHP 8.2) |
 | Metodología | Scrum, con sprints de dos semanas |
 
 ## Estructura
@@ -82,11 +85,10 @@ El proyecto se desarrolló en equipo de cuatro integrantes con Scrum, en sprints
 
 ## Créditos
 
-Proyecto de equipo desarrollado en el curso de la Universidad de Guanajuato, DEM Yuriria. Esta es una copia privada de portafolio, sin el historial de commits ni los datos reales del repositorio de la organización.
+Proyecto de equipo desarrollado en la materia de Desarrollo de Software de la Universidad de Guanajuato, DEM Yuriria. Esta es una copia privada de portafolio, sin el historial de commits ni los datos reales del repositorio de la organización.
 
 ## Aprendizajes
 
 - Trabajar en equipo con Scrum, repartiendo tareas por sprint.
-- Diseñar una base de datos relacional a partir de requisitos reales.
-- Separar la configuración sensible en variables de entorno.
-- Empaquetar una aplicación PHP con Docker y desplegarla.
+- Levantar requisitos con encuestas y entrevistas, y llevarlos al diseño de una base de datos relacional.
+- Documentar un proyecto de equipo.
