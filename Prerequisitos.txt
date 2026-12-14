@@ -1,0 +1,5 @@
+En la terminal de Visual:
+Para el manejo del .env -> composer require vlucas/phpdotenv
+Para el manejo de los tokens -> composer require firebase/php-jwt
+
+para crud imagenes

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mapa - Helping Bee</title>
+  <link rel="stylesheet" href="../css/stylesMapa.css"/>
+  <link rel="stylesheet" href="../css/menuLateral.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+  <header>
+    <h1>Croquis del DEM</h1>
+  </header>
+
+    <div id="menu-placeholder"></div>
+
+  <main class="mapa-layout">
+    <section class="mapa-controles" aria-label="Seleccionar planta">
+      <h2 class="sr-only">Plantas del edificio</h2>
+      
+      <button class="floor-btn" data-img="../img/primera planta.jpg" data-label="Primera planta">Primera planta</button>
+      <button class="floor-btn" data-img="img/segunda planta.jpg" data-label="Segunda planta">Segunda planta</button>
+      <button class="floor-btn" data-img="img/tercera planta.jpg" data-label="Tercera planta">Tercera planta</button>
+
+      <p id="infomapa" class="info-ayuda">
+        Haz clic en una planta para ver el mapa a la derecha.
+      </p>
+
+      <button class="volver" onclick="window.location.href='index.html'">Volver</button>
+    </section>
+
+    <aside class="mapa-visor" aria-label="Visor del mapa">
+      <div class="visor-inner">
+        <img id="visorImg" src="img/primera planta.jpg" alt="Mapa de la primera planta del DEM" />
+      </div>
+      <figcaption id="visorCaption">Primera planta</figcaption>
+    </aside>
+  </main>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/MenuLateral.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Docentes - Sistemas</title>
+    <link rel="stylesheet" href="css/stylesListaDoc.css"/>
+    <link rel="stylesheet" href="css/menuLateral.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+</head>
+  <body class="has-sidebar">
+
+    <nav class="sidebar-menu">
+        <h2>Menú</h2>
+        <p>Accesos rápidos</p>
+        <ul>
+            <li><a href="Inicio_carreras.html">Inicio de carreras</a></li>
+            <li><a href="SISTEMAS.html">Docentes de Sistemas</a></li>
+            <li><a href="LEI.html"class="active" >Docentes LEI</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="mapa.html">Mapa digital</a></li>
+            <li><a href="enlaces.html">Enlaces útiles</a></li>
+            <li><a href="index.html">Volver al inicio</a></li>
+        </ul>
+    </nav>
+
+
+</body>
+
+<body>
+    
+    <section id="listado-docentes">
+        <h2>Listado de Docentes: Lic.Enseñanza del Ingles </h2>
+        
+        <div id="contenedor-tabla">
+            <div class="cargando" id="cargando">
+                Cargando listado de docentes...
+            </div>
+        </div>
+    </section>
+
+    <script>
+       // Función para cargar los docentes
+function cargarDocentes() {
+    console.log('Iniciando carga de docentes...');
+    
+    fetch("./php/LEI.php")
+        .then(response => {
+            console.log('Respuesta recibida:', response);
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status} ${response.statusText}`);
+            }
+            return response.json();
+        })
+        .then(docentes => {
+            console.log('Datos recibidos:', docentes);
+            const contenedor = document.getElementById('contenedor-tabla');
+            
+            if (docentes.length === 0) {
+                contenedor.innerHTML = '<div class="error">No hay docentes registrados</div>';
+                return;
+            }
+            
+            // Crear tabla (tu código existente)
+            let tablaHTML = `
+                <table class="tabla-docentes">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo Institucional</th>
+                            <th>Extensión de Teléfono</th>
+                            <th>Nombramiento</th>
+                            <th>Cubículo</th>
+                            <th>NUE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            docentes.forEach(docente => {
+                tablaHTML += `
+                    <tr>
+                        <td>${docente.Nombre || 'N/A'}</td>
+                        <td>${docente.Correo_institucional || 'N/A'}</td>
+                        <td>${docente.Extension_ || 'N/A'}</td>
+                        <td>${docente.Nombramiento || 'N/A'}</td>
+                        <td>${docente.Cubiculo || 'N/A'}</td>
+                        <td>${docente.NUE || 'N/A'}</td>
+                    </tr>
+                `;
+            });
+            
+            tablaHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            contenedor.innerHTML = tablaHTML;
+        })
+        .catch(error => {
+            console.error('Error completo:', error);
+            document.getElementById('contenedor-tabla').innerHTML = 
+                `<div class="error">Error al cargar el listado de docentes: ${error.message}</div>`;
+        });
+}
+    cargarDocentes();
+    </script> 
+    /* se agrego un boton para volver al inicio*/
+ <button class="btn-volver" onclick="window.location.href='Inicio_carreras.html'">Volver</button>
+ <script src="./js/menuLateral.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVACION FISICA</title>
+    <link rel="stylesheet" href="../css/stylesTipoServ.css"/>
+</head>
+<body>
+    
+ <!--seccion de contenido principal y carga -->   
+    <script src="../js/loader_imagenes.js"></script>
+    <section id="Servicios">
+        <h2>Modulo de Activación Física</h2> 
+
+    <button class="btn-volver" onclick="window.location.href='SeccionDeporte.html'">Deportes DEM</button>   
+        <div id="contenedor-tabla">
+            <div class="cargando" id="cargando">
+                Cargando Información Modulo Activación...
+            </div>
+        </div>
+    </section>
+
+    <script>
+       // Función para cargar los servicios
+       function cargarservicio() {
+            console.log('Iniciando carga info. Activacion...');
+        
+            // 1. PETICIÓN AL ENDPOINT PHP
+            // Esta llamada obtiene el JSON con los detalles del servicio ID 6 
+            fetch("../php/ACF.php")
+            // 2. .then() MANEJO DE PROMESAS: define que hacer cuando el paso anterior se haya terminado exitosamente
+            //response: variable local, contiene los metadatos de la respuesta del servidor
+                .then(response => {
+                    console.log('Respuesta recibida:', response);
+                    // recibe la respuesta HTTP
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status} ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                // recibe los datos finales
+                .then(servicios => {  
+                    console.log('Datos recibidos:', servicios);
+                    const contenedor = document.getElementById('contenedor-tabla');
+                    
+                    if (servicios.length === 0) {
+                        contenedor.innerHTML = '<div class="error">No hay información registrada</div>';
+                        return;
+                    }
+                    // let: variable local, donde se guardan datos temporalmente (en este caso contenido de tabla)
+                    let tablaHTML = `
+                        <table class="Tabla-Servicio">
+                            <thead>
+                                <tr>
+                                    <th>Nombre del Servicio</th>
+                                    <th>Correo</th>
+                                    <th>Horario</th>
+                                    <th>Nivel de Ubicación</th>
+                                    <th>Responsable a cargo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    // bucle, recorre todos los elementos de un array(en este caso cada campo del servicio)
+                    servicios.forEach(servicio => {
+                        tablaHTML += `
+                           <tr>
+                                <td>${servicio.Nombre_Servicio || 'N/A'}</td>
+                                <td>
+                                         <a href="mailto:${servicio.Correo_Servicio}">
+                                         ${servicio.Correo_Servicio || 'N/A'}
+                                         </a>
+                                </td>
+                                <td>${servicio.Horario || 'N/A'}</td>
+                                <td>${servicio.Nivel_Ubicacion || 'N/A'}</td>
+                                <td>${servicio.Responsable_Actual || 'N/A'}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tablaHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    contenedor.innerHTML = tablaHTML;
+                })
+                // manejo de errores, define que hacer si la promesa falla en cualquier punto
+                .catch(error => {
+                    console.error('Error completo:', error);
+                    document.getElementById('contenedor-tabla').innerHTML = 
+                        `<div class="error">Error al cargar el listado de servicios: ${error.message}</div>`;
+                });
+            // se asegura que primero carga el html antes que el js, para evitar error.
+             document.addEventListener('DOMContentLoaded', () => {
+            // llamada a la funcion 
+            cargarservicio();
+            
+            // funcion definida en el scrip: ../js/loader_imagenes.js
+            cargarImagen('activación', 'imagenFullscreen'); 
+        });
+        }
+
+        cargarservicio();
+    </script> 
+    
+<!--HTML PARA LA IMAGEN y boton volver--> 
+<!-- Este <div> es el contenedor que agrupa la imagen y el botón de control asociado a ella.-->   
+<div class="contenedor-imagen">
+    <img id="imagenFullscreen" 
+         src="../img/fotos_servicios/ModuloActivacionFisica.jpg" 
+         alt="ActivacionFisica">
+<!--alt: texto alternativo por si carga la imagen-->
+    <button class="boton_fullscreen" onclick="activarPantallaCompleta()">
+        ⛶
+    </button>
+</div>
+<button class="btn-volver" onclick="window.location.href='servicios.html'">Volver</button>
+
+
+<script>
+    // JS para la funcion de activarPantallaCompleta
+function activarPantallaCompleta() {
+    const img = document.getElementById("imagenFullscreen");
+    // // El método requestFullscreen es el que pide al navegador que maximice el elemento.
+    if (img.requestFullscreen) {
+        img.requestFullscreen();
+        // otros métodos con prefijos para compatibilidad con navegadores antiguos
+    } else if (img.webkitRequestFullscreen) {
+        img.webkitRequestFullscreen();
+    } else if (img.msRequestFullscreen) {
+        img.msRequestFullscreen();
+    }
+}
+</script>
+</body>
+</html>

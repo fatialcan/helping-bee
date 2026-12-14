@@ -1,0 +1,68 @@
+/* === Carrusel flotante (HB-CAROUSEL) === */
+#hb-carrusel {
+    position: absolute; 
+    top: 360px; /* AJUSTA POSICIÓN */
+    right: 4%; /* AJUSTA POSICIÓN */
+    width: 620px; 
+    height: 400px;
+    z-index: 50; 
+    pointer-events: auto;
+    border: 3px solid #f8c024;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.22);
+    background: rgba(0,0,0,.05);
+    overflow: hidden;
+}
+
+/* Responsivo para el carrusel */
+@media (max-width: 900px){
+    #hb-carrusel{
+        position: static; 
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        margin: 16px auto;
+    }
+}
+
+/* Estilos internos del carrusel */
+.hb-carousel{ position:relative; width:100%; height:100%; overflow:hidden; }
+.hb-carousel a, .hb-carousel img{ display:block; width:100%; height:100%; }
+.hb-carousel img{
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+.hb-carousel img.hb-show{ opacity: 1; }
+
+/* Puntos de navegación (dots) */
+.hb-dots{
+    position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+    display:flex; gap:8px; padding:6px 10px; border-radius:999px;
+    background:rgba(0,0,0,.25); backdrop-filter:blur(4px);
+}
+.hb-dots button{
+    width:9px; height:9px; border:none; border-radius:50%; cursor:pointer;
+    background:rgba(255,255,255,.6);
+}
+.hb-dots button.hb-active{ background:#fff; }
+
+
+/* Flechas de navegación (arrows) */
+.hb-arrow{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:40px; height:40px; border:none; border-radius:999px;
+    background:rgba(0,0,0,.35); color:#fff; font-size:20px; line-height:40px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; user-select:none; z-index:2;
+    transition:background .2s ease, transform .1s ease;
+}
+.hb-arrow:hover{ background:rgba(0,0,0,.55); }
+.hb-arrow:active{ transform:translateY(-50%) scale(.96); }
+.hb-prev{ left:8px; }
+.hb-next{ right:8px; }
+
+/* Ocultar flechas en pantallas muy pequeñas (opcional) */
+@media (max-width: 520px){
+    .hb-arrow{ display:none; }
+}

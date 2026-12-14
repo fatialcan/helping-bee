@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios - Helping Bee</title>
+  <link rel="stylesheet" href="../css/stylesServicios.css">
+  <link rel="stylesheet" href="../css/menuLateral.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+   <!-- Encabezado con línea azul -->
+    <div class="header">
+        <div class="header-text">
+            <h1>Servicios disponibles </h1>
+            <h2>DEM Yuriria</h2>
+        </div>
+    </div>
+
+  <div id="menu-placeholder"></div>
+
+  <main>
+     <div class="servicios-lista">
+      <button class="btn-servicio" onclick="window.location.href='ACF.html'">Activación Fisica</button>
+      <button class="btn-servicio" onclick="window.location.href='Bibl.html'">Biblioteca</button>
+      <button class="btn-servicio" onclick="window.location.href='psi.html'">Psicología</button>
+      <button class="btn-servicio" onclick="window.location.href='Enf.html'">Enfermería</button>
+       <button class="btn-servicio" onclick="window.location.href='Nutri.html'">Nutrición</button>
+      <button class="btn-servicio" onclick="window.location.href='Com.html'">Centro De Cómputo</button>
+      <button class="btn-servicio" onclick="window.location.href='SerU.html'">Servicios Escolares</button>
+    </div>
+
+   <!-- contenedor donde se mostrará la información del servicio seleccionado sin tener que ir a otra página. -->
+    <div id="infoServicio" class="info-servicio"></div>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver</button>
+  </main>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/MenuLateral.js"></script>
+
+</body>
+</html>

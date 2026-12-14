@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+
+body {
+    background-image: url("../img/edificiocentralug.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 50px; /* Reducido de 100px a 50px para móviles */
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(1, 64, 127, 0.45); 
+    z-index: -1;
+}
+
+
+
+/* Contenedor principal */
+#ServiciosPlantaBaja {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+     
+}
+
+/* Titulo */
+#ServiciosPlantaBaja h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    color: #ffffff;
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+/* Mensaje de carga */
+.cargando {
+    padding: 15px;
+    background: #e5f1ff;
+    color: #03355e;
+    border-left: 5px solid #03355e;
+    border-radius: 10px;
+    font-weight: 600;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.tabla-wrapper {
+    border: 5px solid #f8c024;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+.Tabla-Servicio {
+background-color: #ffffff;
+    border: 5px solid #f8c024;
+    padding: 20px;
+    border-radius: 18px;
+    width: 95%; /* Cambiado a 95% para ser más flexible en móviles */
+    max-width: 800px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    margin: 40px auto;   
+    }
+
+/* Encabezados */
+.Tabla-Servicio thead {
+    background: #03355e;
+    color: #f8c024;
+ 
+}
+
+.Tabla-Servicio th {
+    padding: 14px;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+/* Celdas */
+.Tabla-Servicio td {
+    padding: 12px;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+/* Filas alternadas */
+.Tabla-Servicio tbody tr:nth-child(even) {
+    background: #f4faff;
+}
+
+/* Hover en filas */
+.Tabla-Servicio tbody tr:hover {
+    background: #dff1ff;
+    transition: 0.2s;
+}
+
+/* Caja para errores */
+.error {
+    padding: 15px;
+    background: #ffdfdf;
+    border-left: 5px solid #bf0000;
+    color: #740000;
+    border-radius: 8px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+
+.btn-volver {
+    margin-top: -50px;
+    background: #03355e;
+    color: white;
+    padding: 12px 45px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-volver:hover {
+    background: #05548f;
+}

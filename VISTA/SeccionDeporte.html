@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVACION FISICA-Deportes</title>
+    <link rel="stylesheet" href="../css/stylesTipoServ.css"/>
+</head>
+<body>
+    <section id="Servicios">
+        <h2>Apartado de Deportes DEM Yurira</h2>        
+        
+        <div id="contenedor-tabla">
+            <div class="cargando" id="cargando">
+                Cargando Información de deportes...
+            </div>
+        </div>
+    </section>
+
+    <script>
+      
+       function cargarservicio() {
+            console.log('Iniciando carga de información de deportes...');
+        
+            fetch("../php/DEPORTES.php")
+                .then(response => {
+                    console.log('Respuesta recibida:', response);
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status} ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(servicios => {  
+                    console.log('Datos recibidos:', servicios);
+                    const contenedor = document.getElementById('contenedor-tabla');
+                    
+                    if (!servicios || servicios.length === 0) {
+                        contenedor.innerHTML = '<div class="error">No hay información registrada</div>';
+                        return;
+                    }
+                    
+                    let tablaHTML = `
+                        <table class="Tabla-Servicio tabla-deportes">
+                            <thead>
+                                <tr>
+                                    <th>Deporte</th>
+                                    <th>Equipo</th>
+                                    <th>Material</th>
+                                    <th>Encargado</th>
+                                    <th>Días de practica</th>
+                                    <th>Horario</th>
+                                    <th>¿Olimpico?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    servicios.forEach(servicio => {
+                        tablaHTML += `
+                           <tr>
+                                <td>${servicio.Nombre_Deporte || 'N/A'}</td>
+                                <td>${servicio.NombreTeam || 'N/A'} </td>
+                                <td>${servicio.Descripcion_Deporte || 'N/A'}</td>
+                                <td>${servicio.Personal_Cargo || 'N/A'}</td>
+                                <td>${servicio.Dias_que_ofrece || 'N/A'}</td>
+                                <td>${servicio.Horario || 'N/A'}</td>
+                                <td>${servicio.Olimpico || 'N/A'}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tablaHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    contenedor.innerHTML = tablaHTML;
+                })
+                .catch(error => {
+                    console.error('Error completo:', error);
+                    document.getElementById('contenedor-tabla').innerHTML = 
+                        `<div class="error">Error al cargar el listado de servicios: ${error.message}</div>`;
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarservicio();
+        });
+    </script> 
+
+    <button class="btn-volver" onclick="window.location.href='servicios.html'">Volver</button>
+
+</body>
+</html>

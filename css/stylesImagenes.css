@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* --- TUS ESTILOS ORIGINALES --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+  background-image: url("../img/edificiocentralug.jpg"); /* Asegúrate que la ruta sea correcta */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(1, 64, 127, 0.45);
+  z-index: -1;
+}
+
+#Servicios h2 {
+  text-align: center; font-size: 2.3rem; color: #ffffff; margin-bottom: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+#contenedor-tabla {
+  background-color: #ffffff;
+  border: 5px solid #f8c024; /* Dorado UG */
+  border-radius: 18px;
+  padding: 30px;
+  width: 90%;
+  max-width: 800px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  margin-bottom: 30px;
+  color: #333; /* Texto oscuro dentro del contenedor blanco */
+}
+
+.cargando, .error { text-align: center; padding: 20px; color: #333; font-weight: 500; }
+
+.btn-volver {
+    background: #03355e; color: rgb(241, 241, 241); border: none; border-radius: 8px;
+    padding: 0.8rem 1.5rem; cursor: pointer; transition: all 0.3s ease;
+    display: block; margin: 0 auto; width:150px; margin-top: 20px;
+}
+.btn-volver:hover { background: #01297f; transform: translateY(-2px); }
+
+
+/* --- NUEVOS ESTILOS PARA EL FORMULARIO Y GALERÍA --- */
+
+/* Inputs del formulario */
+.form-group { margin-bottom: 20px; }
+
+label {
+    display: block; font-weight: 600; color: #03355e; margin-bottom: 5px;
+}
+
+input[type="text"], input[type="file"] {
+    width: 100%; padding: 12px;
+    border: 2px solid #ddd; border-radius: 8px;
+    font-size: 1rem; outline: none; transition: 0.3s;
+}
+
+input[type="text"]:focus { border-color: #03355e; }
+
+small { display: block; margin-top: 5px; color: #666; font-size: 0.85rem; }
+
+/* Botón Dorado Especial para Subir */
+.btn-ug-gold {
+    background: #f8c024; color: #03355e;
+    font-weight: 700; border: none; border-radius: 8px;
+    padding: 12px; width: 100%; cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+.btn-ug-gold:hover { background: #ffcf40; transform: translateY(-2px); }
+.btn-ug-gold:disabled { background: #ccc; cursor: not-allowed; }
+
+/* Grid de la Galería */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.img-card {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.img-card img {
+    width: 100%; height: 120px; object-fit: cover;
+    border-radius: 6px; margin-bottom: 10px; border: 1px solid #ddd;
+}
+
+.img-card p {
+    font-size: 0.9rem; font-weight: 600; color: #03355e;
+    margin-bottom: 10px; word-wrap: break-word;
+}
+
+/* Botón Eliminar (Rojo) */
+.btn-eliminar {
+    background: #c62828; color: white;
+    border: none; padding: 5px 10px; border-radius: 4px;
+    font-size: 0.8rem; cursor: pointer; width: 100%;
+}
+.btn-eliminar:hover { background: #b71c1c; }
+
+/* Mensajes de éxito/error */
+.msg-success { color: green; font-weight: bold; }
+.msg-error { color: #c62828; font-weight: bold; }

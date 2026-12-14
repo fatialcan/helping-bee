@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url("../img/edificiocentralug.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #000000;
+    line-height: 1.5;
+}
+
+/* Capa oscura encima del fondo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+   height: 100%;
+   background-color:rgba(1, 63, 126, 0.55);
+    z-index: -1; 
+}
+
+/* contenedor principal*/
+#listado-docentes {
+    max-width: 1200px;
+    margin: 60px auto;
+    background-color: rgba(255, 255, 255, 0.97);
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 4.5px solid #f8c024; 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    transition: transform 0.3s ease;
+    /* *** MODIFICADO: Añadido width: 95% para pantallas estrechas *** */
+    width: 95%; 
+}
+
+h2 {
+    text-align: center;
+    color: #000000;
+    border-bottom: 3.5px solid #f8c024;
+    padding-bottom: 12px;
+    font-size: 1.8rem;
+    font-weight: 780;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+/* Estilos de tabla */
+.tabla-docentes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla-docentes th,
+.tabla-docentes td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-docentes th {
+    background-color: #03355e;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.tabla-docentes tr:hover {
+    background-color: #f8c024;
+}
+
+/* Estados de carga y error */
+.cargando, .error {
+    padding: 20px;
+    text-align: center;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.cargando {
+    color: #3498db;
+}
+
+.error {
+    color: #e74c3c;
+    background-color: #ffeaea;
+    border-radius: 4px;
+}
+
+.filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.contenedor-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.input-busqueda,
+.select-carrera {
+    padding: 8px;
+    width: 250px;
+}
+
+.btn-mapa {
+    padding: 8px 15px;
+    background-color: #004080;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-mapa:hover {
+    background-color: #0066cc;
+}
+
+.filtros input,
+.filtros select {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Botón volver */
+.btn-volver {
+    background: #03355e;
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width: 150px; 
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.btn-volver:hover {
+    background: #01297f;
+    transform: translateY(-2px);
+}
+
+.btn-auto {
+    margin-top: -30px; 
+}
+
+/* Botón Ir al mapa */
+.btn-mapa {
+    background: #03355e;
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 17px;
+}
+
+.btn-mapa:hover {
+    background: #01297f;
+    transform: translateY(-2px);
+}
+
+.btn-accion {
+    width: 100px;
+    display: inline-block;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* === RESPONSIVIDAD (Media Queries) === */
+/* 1. Ajustes para tabletas (max-width: 768px) - Existente, pero ajustado */
+@media (max-width: 768px) {
+    #listado-docentes {
+        padding: 20px;
+        margin-top: 30px; /* Reducimos el margen superior */
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+    
+    /* Hacemos que los contenedores de controles se apilen */
+    .filtros,
+    .contenedor-controles {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    /* Los campos de busqueda y selección ocupan todo el ancho */
+    .input-busqueda,
+    .select-carrera,
+    .btn-mapa {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* 2. Hacemos el contenedor de la tabla desplazable */
+    #contenedor-tabla {
+        overflow-x: auto; /* Permite el desplazamiento horizontal */
+        padding-bottom: 5px; /* Pequeño espacio para la barra de scroll */
+    }
+    
+    /* 3. Forzamos un ancho mínimo a la tabla real para que no se comprima */
+    .tabla-docentes {
+        width: 800px; /* Ancho suficiente para que 7 columnas sean legibles */
+        max-width: none;
+    }
+
+    /* Reducimos el padding y la fuente para aprovechar el espacio */
+    .tabla-docentes th, .tabla-docentes td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+}
+
+/* 2. Ajustes para móviles muy pequeños (max-width: 480px) */
+@media (max-width: 480px) {
+    #listado-docentes {
+        padding: 15px;
+    }
+    h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+    .btn-volver {
+        margin-top: -50px; /* Lo acercamos un poco al contenedor */
+    }
+}

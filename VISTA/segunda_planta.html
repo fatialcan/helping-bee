@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docentes Segunda Planta DEM</title>
+
+  <link rel="stylesheet" href="../css/stylesListaDoc.css">
+<link rel="stylesheet" href="../css/menuLateral.css">
+<link rel="stylesheet" href="../css/stylesSegundaPlanta.css"><!-- <-- ESTA -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+  <div id="menu-placeholder"></div>
+
+
+<header>
+  <div class="header-text">
+    <h1>Universidad de Guanajuato</h1>
+    <h2>sede Yuriria</h2>
+  </div>
+  <img src="../img/escudoug.png" width="60">
+</header>
+
+<div class="nombrepagina">
+  <p>Helping Bee!</p>
+</div>
+
+<main class="contenedor-principal">
+  <section id="docentes-segunda-planta" style="width:100%;">
+    
+    <h2>Docentes ubicados en la Segunda Planta del DEM</h2>
+    <p style="margin-bottom: 15px;">
+      Lista de docentes en la segunda planta del DEM,  con sus intereses de investigación y número de cubículo.
+    </p>
+
+    <div id="contenedor-tabla-2da">
+      <div id="cargando-2da" class="cargando">
+        Cargando docentes de segunda planta...
+      </div>
+
+      <table id="tabla-docentes-2da" class="tabla-docentes" 
+             style="width:100%; border-collapse:collapse; display:none;">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Intereses de investigación</th>
+            <th>Nivel</th>
+            <th>Cubículo</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-docentes-2da">
+        </tbody>
+      </table>
+    </div>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'"
+            style="margin-top:20px;">Volver</button>
+
+  </section>
+</main>
+
+<footer>
+  <p>&copy; Proyecto Desarrollo De Software</p>
+</footer>
+
+<script>
+const API_SEGUNDA_PLANTA = "../php/docente_api.php?segunda_planta=1";
+
+const cargando = document.getElementById("cargando-2da");
+const tabla    = document.getElementById("tabla-docentes-2da");
+const tbody    = document.getElementById("tbody-docentes-2da");
+
+document.addEventListener("DOMContentLoaded", cargarDocentesSegundaPlanta);
+
+async function cargarDocentesSegundaPlanta() {
+  cargando.style.display = "block";
+  tabla.style.display = "none";
+
+  try {
+    const res = await fetch(API_SEGUNDA_PLANTA, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" }
+    });
+
+    const rawText = await res.text();
+    let data;
+
+    try {
+      data = JSON.parse(rawText);
+    } catch (e) {
+      console.error("Respuesta NO es JSON:", rawText);
+
+      cargando.innerHTML = `
+        <strong>Error:</strong> la API no devolvió JSON válido.<br><br>
+        <strong>Respuesta cruda del servidor:</strong><br>
+        <pre style="white-space:pre-wrap; background:#f8f8f8; padding:8px; border:1px solid #ccc;">
+${rawText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+        </pre>
+      `;
+      return;
+    }
+
+    if (!res.ok) {
+      console.error("Error HTTP:", res.status, data);
+      cargando.textContent = data.error || "Error al cargar los docentes.";
+      return;
+    }
+
+    renderTabla(data);
+
+  } catch (error) {
+    console.error("Error al cargar docentes:", error);
+    cargando.textContent = "Error al cargar docentes.";
+  }
+}
+
+function renderTabla(lista) {
+  tbody.innerHTML = "";
+
+  if (!lista || lista.length === 0) {
+    cargando.textContent = "No hay docentes registrados en la segunda planta.";
+    return;
+  }
+
+  cargando.style.display = "none";
+  tabla.style.display = "table";
+
+  lista.forEach((d) => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${d.Nombre || "N/A"}</td>
+      <td>${d.Interes_Investigacion || "Sin registrar"}</td>
+      <td>${d.Nivel_Ubicacion || "N/A"}</td>
+      <td>${d.no_Cubiculo || "N/A"}</td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+</script>
+
+  <script src="../js/MenuLateral.js"></script>
+
+</body>
+</html>

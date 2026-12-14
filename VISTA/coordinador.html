@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinadores del DEM</title>
+    <link rel="stylesheet" href="../css/stylescoordiprincipio.css"/> 
+    <link rel="stylesheet" href="../css/menuLateral.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    
+    <div id="menu-placeholder"></div>
+    <section id="Coordinadores">
+        <h2>Coordinadores del DEM</h2>
+        
+        <div id="contenedor-tabla">
+            <div class="cargando" id="cargando">
+                Cargando información de Coordinadores...
+            </div>
+        </div>
+    </section>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver al Menú</button>
+
+    <script src="../js/menuLateral.js"></script>
+
+    <script>
+        function cargarCoordinadores() {
+            console.log('Iniciando carga de coordinadores...');
+            
+            fetch("../php/coordinador.php")
+                .then(response => {
+                    console.log('Respuesta recibida:', response);
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status} ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(coordinadores => { 
+                    console.log('Datos recibidos:', coordinadores);
+                    const contenedor = document.getElementById('contenedor-tabla');
+                    
+                    if (!Array.isArray(coordinadores) || coordinadores.length === 0) {
+                        contenedor.innerHTML = '<div class="error">No hay información de coordinadores registrada</div>';
+                        return;
+                    }
+                    
+                    let tablaHTML = `
+                        <table class="Tabla-Coordi"> 
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Carrera</th>
+                                    <th>Correo Institucional</th>
+                                    <th>Extensión</th>
+                                    <th>Nombramiento</th>
+                                    <th>Cubículo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    coordinadores.forEach(c => {
+                        tablaHTML += `
+                            <tr>
+                                <td>${c.Nombre || 'N/A'}</td>
+                                <td>${c.Carrera || 'N/A'}</td>
+                                <td>
+                                    <a href="mailto:${c.Correo_institucional}">
+                                        ${c.Correo_institucional || 'N/A'}
+                                    </a>
+                                </td>
+                                <td>${c.Extension_ || 'N/A'}</td>
+                                <td>${c.Nombramiento || 'N/A'}</td>
+                                <td>${c.Cubiculo || 'N/A'}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tablaHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    contenedor.innerHTML = tablaHTML;
+                })
+                .catch(error => {
+                    console.error('Error completo:', error);
+                    document.getElementById('contenedor-tabla').innerHTML = 
+                        `<div class="error">Error al cargar el listado de coordinadores: ${error.message}</div>`;
+                });
+        }
+
+        document.addEventListener("DOMContentLoaded", cargarCoordinadores);
+    </script>
+
+</body>
+</html>

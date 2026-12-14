@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-image: url("../img/edificiocentralug.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex; 
+    flex-direction: column;
+}
+
+/* Capa oscura encima del fondo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(1, 64, 127, 0.45);
+    z-index: -1; 
+}
+
+/* === Encabezado (Header) === */
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #03355e; 
+    color: rgb(255, 255, 255);
+    padding: 20px 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+header img {
+    flex-shrink: 0;
+    height: 75px; 
+    width: auto;
+    margin-right: 20px; 
+}
+
+.header-text {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: 2.2rem; 
+    font-weight: 700;
+}
+
+.header-text h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* === Contenedor Principal del Panel === */
+.panel-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    border: 4px solid #f8c024;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel-container::before {
+    content: "🐝";
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 4rem;
+    opacity: 0.15;
+    z-index: 1;
+}
+
+.panel-container h2 {
+    color: #03355e;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+}
+
+.panel-container p {
+    color: #000000;
+    font-size: 1.3rem;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 2;
+}
+
+/* === Contenedor de Botones === */
+.botones-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* === Botones del Panel === */
+.btn-panel {
+    background: linear-gradient(135deg, #03355e, #004c70);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 18px 30px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(3, 53, 94, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(3, 53, 94, 0.4);
+    background: linear-gradient(135deg, #004c70, #03355e);
+}
+
+.btn-panel:hover::before {
+    left: 100%;
+}
+
+/* Botón de Cerrar Sesión Especial */
+.btn-logout {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    margin-top: 10px;
+}
+
+.btn-logout:hover {
+    background: linear-gradient(135deg, #b91c1c, #dc2626);
+}
+
+/* === Pie de Página (Footer) === */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    margin-top: auto; 
+}
+
+/* === RESPONSIVIDAD === */
+
+/* Tabletas (<= 1024px) */
+@media (max-width: 1024px) {
+    header {
+        padding: 15px 20px;
+    }
+    
+    header img {
+        height: 60px;
+    }
+    
+    .header-text h1 {
+        font-size: 2rem;
+    }
+    
+    .header-text h2 {
+        font-size: 1.3rem;
+    }
+    
+    .panel-container {
+        margin: 30px 20px;
+        padding: 30px;
+    }
+    
+    .panel-container h2 {
+        font-size: 2.2rem;
+    }
+    
+    .panel-container p {
+        font-size: 1.2rem;
+    }
+    
+    .btn-panel {
+        padding: 16px 25px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Móviles (<= 768px) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 10px;
+    }
+    
+    header img {
+        margin: 0 0 10px 0;
+        height: 50px;
+    }
+    
+    .header-text h1 {
+        font-size: 1.8rem;
+    }
+    
+    .header-text h2 {
+        font-size: 1.2rem;
+    }
+    
+    .panel-container {
+        margin: 20px 15px;
+        padding: 25px 20px;
+    }
+    
+    .panel-container h2 {
+        font-size: 1.8rem;
+    }
+    
+    .panel-container p {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+    }
+    
+    .btn-panel {
+        padding: 14px 20px;
+        font-size: 1.1rem;
+    }
+    
+    .panel-container::before {
+        font-size: 3rem;
+        top: 15px;
+        right: 20px;
+    }
+}
+
+/* Móviles pequeños (<= 480px) */
+@media (max-width: 480px) {
+    .panel-container {
+        margin: 15px 10px;
+        padding: 20px 15px;
+    }
+    
+    .panel-container h2 {
+        font-size: 1.6rem;
+    }
+    
+    .panel-container p {
+        font-size: 1rem;
+    }
+    
+    .btn-panel {
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+    
+    .botones-panel {
+        gap: 15px;
+    }
+}

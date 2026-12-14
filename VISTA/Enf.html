@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODULO</title>
+    <link rel="stylesheet" href="../css/stylesTipoServ.css"/>
+</head>
+<body>
+    <script src="../js/loader_imagenes.js"></script>
+
+    <section id="Servicios">
+        <h2>Modulo de Enfermería</h2>
+        
+        <div id="contenedor-tabla">
+            <div class="cargando" id="cargando">
+                Cargando Información del modulo...
+            </div>
+        </div>
+    </section>
+
+    <script>
+       // Función para cargar los servicios
+       function cargarservicio() {
+            console.log('Iniciando carga info. Activacion...');
+            
+            fetch("../php/Enf.php")
+                .then(response => {
+                    console.log('Respuesta recibida:', response);
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status} ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(servicios => {  
+                    console.log('Datos recibidos:', servicios);
+                    const contenedor = document.getElementById('contenedor-tabla');
+                    
+                    if (servicios.length === 0) {
+                        contenedor.innerHTML = '<div class="error">No hay información registrada</div>';
+                        return;
+                    }
+                    
+                    let tablaHTML = `
+                        <table class="Tabla-Servicio">
+                            <thead>
+                                <tr>
+                                    <th>Nombre del Servicio</th>
+                                    <th>Correo</th>
+                                    <th>Horario</th>
+                                    <th>Nivel de Ubicación</th>
+                                    <th>Responsable a cargo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    servicios.forEach(servicio => {
+                        tablaHTML += `
+                           <tr>
+                                <td>${servicio.Nombre_Servicio || 'N/A'}</td>
+                                <td>
+                                         <a href="mailto:${servicio.Correo_Servicio}">
+                                         ${servicio.Correo_Servicio || 'N/A'}
+                                         </a>
+                                </td>
+                                <td>${servicio.Horario || 'N/A'}</td>
+                                <td>${servicio.Nivel_Ubicacion || 'N/A'}</td>
+                                <td>${servicio.Responsable_Actual || 'N/A'}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tablaHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    contenedor.innerHTML = tablaHTML;
+                })
+                .catch(error => {
+                    console.error('Error completo:', error);
+                    document.getElementById('contenedor-tabla').innerHTML = 
+                        `<div class="error">Error al cargar el listado de servicios: ${error.message}</div>`;
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            cargarservicio();
+
+            cargarImagen('enfermeria', 'imagenFullscreen'); 
+        });
+    </script>
+
+<div class="contenedor-imagen">
+    <img id="imagenFullscreen" 
+         src="../img/fotos_servicios/enfermeria.jpg" 
+         alt="Enfermería">
+
+    <button class="boton_fullscreen" onclick="activarPantallaCompleta()">
+        ⛶
+    </button>
+</div>
+<button class="btn-volver" onclick="window.location.href='servicios.html'">Volver</button>
+<script>
+function activarPantallaCompleta() {
+    const img = document.getElementById("imagenFullscreen");
+
+    if (img.requestFullscreen) {
+        img.requestFullscreen();
+    } else if (img.webkitRequestFullscreen) {
+        img.webkitRequestFullscreen();
+    } else if (img.msRequestFullscreen) {
+        img.msRequestFullscreen();
+    }
+}
+</script>
+</body>
+</html>

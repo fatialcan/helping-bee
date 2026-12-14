@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-image: url("../img/edificiocentralug.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Capa oscura encima del fondo */
+body::before {
+  content: "";
+  position: fixed;/*cubre toda la pantalla*/
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+   background-color:rgba(1, 63, 126, 0.55); /* azul institucional UG con transparencia */ 
+  z-index: -1;           
+}
+
+
+.header-text {
+    text-align: center;
+    margin: 60px 0 40px 0;
+}
+
+.header-text h1 {
+    color: #ffffff;
+    font-size: 2.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+/* Línea decorativa elegante */
+.header-text h1::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 4px;
+    background: #f4c300;
+    margin: 12px auto 0;
+    border-radius: 3px;
+}
+
+.header-text h2 {
+    color: #f4c300;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/*-------------------------------------------- */
+.menuenlaces {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px; /* separa las columnas */
+  justify-content: center; /* centra el grid */
+  max-width: 900px; /* controla el ancho total del contenedor */
+  margin: 0 auto; /* centra el bloque en la pantalla */
+}
+
+/* Cada cuadro (sección de enlace) */
+.menuenlaces section {
+  width: 100%; /* todos iguales dentro del grid */
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+  border: 6px solid #03355e;
+  padding: 35px;
+  text-align: center;
+  
+  height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menuenlaces section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 800px) {
+  .menuenlaces {
+    grid-template-columns: 1fr;
+    max-width: 90%;
+  }
+}
+
+/* Título dentro de la tarjeta */
+.enlace-card h3 {
+color: hsl(38, 60%, 45%); 
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Descripción */
+.enlace-card p {
+  color: #000000;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+/* Botones */
+.enlace-card button {
+  background: #03355e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.2rem;
+  margin: 0.3rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.enlace-card button:hover {
+  background: #01297f;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Botón volver */
+.btn-volver {
+    background: #03355e;
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width:150px; 
+    margin-top: 30px;
+    
+}
+
+/* el estilo que toma cuando se selecciona el boton volver*/
+.btn-volver:hover {
+    background: #01297f;
+    transform: translateY(-2px);
+}

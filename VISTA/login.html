@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administradores de Helping Bee</title>
+     <link rel="stylesheet" href="../css/styleslogin.css"/>
+
+</head>
+<body>
+<div class="login-container">
+   <h2>inicio de sesión</h2>
+   <div id="alertPlaceholder"></div>
+
+   <form id="formularioLogin">
+         <label for="inputUsuario">Usuario:</label>
+         <input type= "text" id="inputUsuario" name="usuario" required>
+           
+         <label for="inputContrasena">Contraseña</label>
+         <input type="password" id="inputContrasena" name="contrasena" required>
+
+         <input type="submit" value="Iniciar sesión">
+
+   </form>
+</div>
+
+
+     <script>
+        const form = document.getElementById("formularioLogin");
+        const alertPlaceholder = document.getElementById("alertPlaceholder");
+
+        function showAlert(message, type) {
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            alertPlaceholder.innerHTML = ''; 
+            alertPlaceholder.append(wrapper);
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const usuario = document.getElementById("inputUsuario").value.trim();
+            const contrasena = document.getElementById("inputContrasena").value.trim();
+
+            try {
+                const response = await fetch("../php/login.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ username: usuario, password: contrasena })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showAlert("Inicio de sesión exitoso. Redirigiendo...", "success");
+                    setTimeout(() => {
+                        window.location.href = "panel_admin.php";
+                    }, 1500);
+                } else {
+                    showAlert(result.message || "Error en el inicio de sesión.", "danger");
+                }
+            } catch (error) {
+                showAlert("Error de red. Por favor, inténtalo de nuevo más tarde.", "danger");
+            }
+        });
+    </script>
+
+</body>
+</html>

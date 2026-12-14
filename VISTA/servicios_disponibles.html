@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios disponibles</title>
+    <link rel="stylesheet" href="../css/stylesTipoServ.css"/>
+</head>
+<body>
+    
+    <section id="Servicios">
+        <h2>Servicios disponibles en este momento</h2>
+        
+        <div id="contenedor-tabla">
+            <div class="cargando" id="cargando">
+                Cargando Información de servicios...
+            </div>
+        </div>
+    </section>
+
+    <script>
+       function cargarservicio() {
+            console.log('Iniciando carga info. Servicios...');
+            
+            fetch("../php/get_servicios_disponibles.php")
+                .then(response => {
+                    console.log('Respuesta recibida:', response);
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status} ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(servicios => {  
+                    console.log('Datos recibidos:', servicios);
+                    const contenedor = document.getElementById('contenedor-tabla');
+                    
+                    if (servicios.length === 0) {
+                        contenedor.innerHTML = '<div class="error">Actualmente no hay ningun servicio disponible, vuelve a intentar dentro en unas horas</div>';
+                        return;
+                    }
+                    
+                    let tablaHTML = `
+                        <table class="Tabla-Servicio">
+                            <thead>
+                                <tr>
+                                    <th>Nombre del Servicio</th>
+                                    <th>Horario</th>
+                                    <th>Nivel de Ubicación</th>
+                                    <th>Responsable a cargo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    servicios.forEach(servicio => {
+                        tablaHTML += `
+                           <tr>
+                                <td>${servicio.Nombre_Servicio || 'N/A'}</td>
+                                <td>${servicio.Horario || 'N/A'}</td>
+                                <td>${servicio.Nivel_Ubicacion || 'N/A'}</td>
+                                <td>${servicio.Responsable || 'N/A'}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tablaHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    contenedor.innerHTML = tablaHTML;
+                })
+                .catch(error => {
+                    console.error('Error completo:', error);
+                    document.getElementById('contenedor-tabla').innerHTML = 
+                        `<div class="error">Error al cargar el listado de servicios: ${error.message}</div>`;
+                });
+        }
+
+        
+        cargarservicio();
+    </script> 
+
+<button class="btn-volver" onclick="window.location.href='index.html'">Volver</button>
+
+
+</body>
+</html>

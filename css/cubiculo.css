@@ -1,0 +1,370 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url("../img/edificiocentralug.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #000000;
+    line-height: 1.5;
+}
+
+/* Capa oscura encima del fondo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color:  rgba(1, 64, 127, 0.45); 
+    z-index: -1; 
+}
+
+/* contenedor principal*/
+#listado-Cubiculos {
+    max-width: 1200px;
+    margin: 60px auto;
+    background-color: rgba(255, 255, 255, 0.97);
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 4.5px solid #f8c024; 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    transition: transform 0.3s ease;
+    width: 95%; 
+}
+
+h2 {
+    text-align: center;
+    color: #000000;
+    border-bottom: 3.5px solid #f8c024;
+    padding-bottom: 12px;
+    font-size: 1.8rem;
+    font-weight: 780;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+/* Estilos de formulario */
+.form-Cubiculo-wrapper {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 4px solid #03355e;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#titulo-form-Cubiculo {
+    color: #03355e;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.campo-form {
+    margin-bottom: 20px;
+}
+
+.campo-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #03355e;
+}
+
+.campo-form input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.campo-form input:focus {
+    outline: none;
+    border-color: #03355e;
+}
+
+.acciones-form {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.acciones-form button {
+    flex: 1;
+}
+
+/* Estilos de tabla */
+.tabla-Cubiculo {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla-Cubiculo th,
+.tabla-Cubiculo td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-Cubiculo th {
+    background-color: #03355e;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.tabla-Cubiculo tr:hover {
+    background-color: rgba(248, 192, 36, 0.2);
+}
+
+/* Estados de carga y error */
+.cargando, .error {
+    padding: 20px;
+    text-align: center;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.cargando {
+    color: #3498db;
+}
+
+.error {
+    color: #e74c3c;
+    background-color: #ffeaea;
+    border-radius: 4px;
+}
+
+/* Controles superiores */
+.contenedor-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Botones generales */
+.btn-mapa {
+    background: #03355e;
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.btn-mapa:hover {
+    background: #01297f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Botón volver */
+.btn-volver {
+    background: #03355e;
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 30px auto 0 auto;
+    width: 150px; 
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-volver:hover {
+    background: #01297f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* === BOTONES DE ACCIÓN EN TABLA === */
+.btn-editar {
+    background: #268cb4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.btn-editar:hover {
+    background: #5ea4c5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-eliminar {
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-eliminar:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+}
+
+/* Contenedor de botones en tabla */
+.tabla-Cubiculo td:last-child {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* === RESPONSIVIDAD (Media Queries) === */
+/* 1. Ajustes para tabletas (max-width: 768px) */
+@media (max-width: 768px) {
+    #listado-Cubiculos {
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+    
+    .contenedor-controles {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    .btn-mapa {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Hacemos el contenedor de la tabla desplazable */
+    #contenedor-tabla {
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+    
+    /* Forzamos un ancho mínimo a la tabla real */
+    .tabla-Cubiculo {
+        width: 600px;
+        max-width: none;
+    }
+
+    /* Reducimos el padding y la fuente */
+    .tabla-Cubiculo th, 
+    .tabla-Cubiculo td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    /* Ajustes del formulario */
+    .acciones-form {
+        flex-direction: column;
+    }
+
+    .form-Cubiculo-wrapper {
+        padding: 20px;
+    }
+
+    /* Botones en tabla responsivos */
+    .tabla-Cubiculo td:last-child {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .btn-editar,
+    .btn-eliminar {
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+    }
+}
+
+/* 2. Ajustes para móviles muy pequeños (max-width: 480px) */
+@media (max-width: 480px) {
+    #listado-Cubiculos {
+        padding: 15px;
+        margin: 20px auto;
+    }
+    
+    h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+    
+    .btn-volver {
+        width: 100%;
+        max-width: 200px;
+        margin-top: 20px;
+    }
+
+    .form-Cubiculo-wrapper {
+        padding: 15px;
+    }
+
+    .campo-form input {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .btn-mapa {
+        padding: 0.7rem 1rem;
+        font-size: 15px;
+    }
+
+    .btn-editar,
+    .btn-eliminar {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+/* 3. Ajustes para pantallas muy grandes (min-width: 1400px) */
+@media (min-width: 1400px) {
+    #listado-Cubiculos {
+        max-width: 1300px;
+    }
+}
+
+/* Mejora visual para los inputs del formulario */
+.campo-form input:focus {
+    box-shadow: 0 0 0 3px rgba(3, 53, 94, 0.1);
+}
+
+/* Separador en el formulario */
+hr {
+    margin: 25px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}

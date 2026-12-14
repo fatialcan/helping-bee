@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Usar la misma imagen de fondo */
+    background-image: url("../img/edificiocentralug.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 100vh;
+    color: #000000;
+    line-height: 1.5;
+}
+
+/* Capa oscura encima del fondo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(1, 64, 127, 0.45);
+    z-index: -1;
+}
+
+#listado-coordinadores {
+    max-width: 1000px;
+    margin: 60px auto;
+    background-color: rgba(255, 255, 255, 0.97);
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 4.5px solid #f8c024; /* Borde color ITAM */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    transition: transform 0.3s ease;
+    width: 95%;
+}
+
+h2 {
+    text-align: center;
+    color: #000000;
+    border-bottom: 3.5px solid #f8c024;
+    padding-bottom: 12px;
+    font-size: 1.8rem;
+    font-weight: 780;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+#tabla-coordinadores {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Encabezados (TH) y Celdas (TD) */
+#tabla-coordinadores th,
+#tabla-coordinadores td {
+    /* Valores compactos para que la tabla sea pequeña */
+    padding: 6px 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* Encabezados de la tabla (TH) - Estilo azul oscuro */
+#tabla-coordinadores th {
+    background-color: #03355e;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 15px;
+}
+
+/* Efecto Cebra (Zebra Striping) */
+#tabla-coordinadores tbody tr:nth-child(even) {
+    background-color: #f2f2f2; /* Filas pares con gris muy suave */
+}
+
+/* Resaltado al pasar el mouse (Hover) */
+#tabla-coordinadores tbody tr:hover {
+    background-color: #f9f1db; /* Amarillo/Dorado al pasar el mouse */
+    cursor: pointer;
+}
+
+/* Estados de carga y error */
+.cargando, .error {
+    padding: 20px;
+    text-align: center;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.cargando {
+    color: #3498db;
+}
+
+.error {
+    color: #e74c3c;
+    background-color: #ffeaea;
+    border-radius: 4px;
+}
+
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+#busqueda,
+#filtro-carrera {
+    padding: 8px;
+    width: 250px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#form-coordinador-wrapper {
+    background-color: #fcfcfc;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.campo-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.campo-form input,
+.campo-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* === ESTILOS DE BOTONES === */
+
+/* Botón principal: Agregar/Guardar (Clase .btn-mapa) */
+.btn-mapa {
+    background: #03355e;
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width: 120px;
+    margin-top: 12px; /* Separación */
+    font-size: 17px;
+}
+
+.btn-mapa:hover {
+    background: #01297f;
+    transform: translateY(-2px);
+}
+
+.btn-agregar {
+    background: #03355e;
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width: 300px;
+    margin-top: 12px; /* Separación */
+    font-size: 17px;
+}
+
+/* Botón secundario: Eliminar/Cancelar/Volver (Clase .btn-volver) */
+.btn-volver {
+    background: #dc3545; /* Rojo para un estilo más seguro */
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width: 120px;
+    margin-top: 12px; /* Separación */
+    font-size: 17px;
+}
+
+/* Estilo del botón de Volver al panel, fuera del contenedor */
+body > .btn-volver {
+    margin: 20px auto;
+    width: 180px;
+    background: #03355e; /* Usamos el azul oscuro para el botón de navegación principal */
+}
+
+.btn-volver:hover {
+    background: #c82333; /* Rojo más oscuro para el hover de Eliminar/Cancelar */
+}
+
+/* Reajustar el hover del botón de Volver principal */
+body > .btn-volver:hover {
+    background: #01297f;
+    transform: translateY(-2px);
+}
+
+/* Contenedor de acciones del formulario */
+.acciones-form {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end; /* Alinea los botones a la derecha */
+    margin-top: 10px;
+}
+
+.acciones-form .btn-volver {
+    background: #6c757d; /* Gris para Cancelar */
+    width: auto;
+    margin: 0;
+
+    color: rgb(241, 241, 241);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width: 120px;
+    margin-top: 10px; /* Separación */
+    font-size: 17px;
+}
+
+.acciones-form .btn-volver:hover {
+    background: #5a6268;
+}
+
+/* === RESPONSIVIDAD (Media Queries) === */
+@media (max-width: 768px) {
+    #listado-coordinadores {
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    /* Hacemos que los contenedores de controles se apilen */
+    #listado-coordinadores > div:nth-child(2) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    /* Los campos de busqueda y selección ocupan todo el ancho */
+    #busqueda,
+    #filtro-carrera,
+    .btn-mapa {
+        width: 100% !important; /* Forzamos el 100% en el div de controles */
+        max-width: none;
+    }
+
+    /* Hacemos el contenedor de la tabla desplazable */
+    #contenedor-tabla {
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    /* Forzamos un ancho mínimo a la tabla real para que no se comprima */
+    .tabla-docentes,
+    #tabla-coordinadores {
+        width: 800px;
+        max-width: none;
+    }
+
+    /* Reducimos el padding y la fuente para aprovechar el espacio */
+    .tabla-docentes th, .tabla-docentes td,
+    #tabla-coordinadores th, #tabla-coordinadores td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    body > .btn-volver {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    #listado-coordinadores {
+        padding: 15px;
+    }
+    h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+}

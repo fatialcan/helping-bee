@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesores 2º Nivel</title>
+    <link rel="stylesheet" href="../css/stylesdocplantabaja.css">
+</head>
+<body>
+ 
+<section id="Profesores2Nivel">
+    <h2>Profesores en el 2º Nivel con intereses de Investigación</h2>
+ 
+    <div id="contenedor-profesores">
+        <div class="cargando" id="cargando">
+            Cargando profesores del 2º nivel...
+        </div>
+    </div>
+</section>
+ 
+<script>
+function cargarProfesores2Nivel() {
+    fetch("../php/doc_segunda_planta.php")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(profesores => {
+            const contenedor = document.getElementById("contenedor-profesores");
+ 
+            if (profesores.length === 0) {
+                contenedor.innerHTML = '<div class="error">No hay profesores registrados en el 2º nivel.</div>';
+                return;
+            }
+ 
+            let tablaHTML = `
+                <table class="Tabla-Servicio">
+                    <thead>
+                        <tr>
+                            <th>Nombre Completo</th>
+
+                            <th>Intereses de Investigación</th>
+                            <th>Nivel de planta</th>
+                            <th>Nivel de ubicación</th>
+ 
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+ 
+profesores.forEach(prof => {
+    tablaHTML += `
+        <tr>
+            <td>${prof.Nombre}</td>
+            
+            <td>${prof.Interes_Investigacion || 'No disponible'}</td>
+            <td>${prof.no_Cubiculo}</td>
+            <td>${prof.Nivel_Ubicacion}</td>
+        </tr>
+    `;
+});
+ 
+            tablaHTML += `
+                    </tbody>
+                </table>
+            `;
+ 
+            contenedor.innerHTML = tablaHTML;
+        })
+        .catch(error => {
+            document.getElementById("contenedor-profesores").innerHTML =
+                `<div class="error">Error al cargar datos: ${error.message}</div>`;
+        });
+}
+ 
+document.addEventListener("DOMContentLoaded", cargarProfesores2Nivel);
+</script>
+ 
+<button class="btn-volver" onclick="window.location.href='index.html'">Volver</button>
+ 
+</body>
+</html>
+ 
+ 

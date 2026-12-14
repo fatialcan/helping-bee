@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio Helping Bee</title>
+  <link rel="stylesheet" href="../css/stylesInicio.css">
+  <link rel="stylesheet" href="../css/stylesCarrusel.css">
+ 
+</head>
+<body>
+<header>
+  <div class="header-text">
+    <h1>Universidad de Guanajuato</h1>
+    <h2>DEM Yuriria</h2>
+  </div>
+  <img src="../img/escudoug.png" width="60">
+</header>
+ 
+<div class="nombrepagina">
+  <p>Helping Bee!</p>
+</div>
+ 
+  <main class="contenedor-principal">
+ 
+<div class="menu">
+   
+<section id="docentes">
+  <h2>Docentes</h2>
+  <ul id="lista-docentes">
+    <!-- botón principal para mostrar submenu -->
+    <button id="btnVerDocentes" class="btn-servicio">Ver Docentes</button>
+  </ul>
+</section>
+
+
+ 
+    <section id="coordinador">
+      <h2>Coordinadores del DEM</h2>
+      <ul id="lista-coordinadores">
+    <button onclick="window.location.href='coordinador.html'">Ver Coordinadores</button>
+    </section>
+ 
+    <section id="serviciosuniversitarios">
+      <h2>Servicios Universitarios </h2>
+      <ul id="servicios-uni">
+        <!-- se agrego un id al boton principal de ver servicios, para que despliegue los subbotones-->
+       <button id="btnVerServicios" class="btn-servicio">Ver Servicios Universitarios</button>
+       </ul>
+    </section>
+ 
+    <section id="enlacesuniversitarios">
+      <h2>Enlaces universitarios </h2>
+      <ul id="servicios-uni">
+      <button onclick="window.location.href='enlaces.html'">Ver Enlaces Universitarios</button>
+    </section>
+ 
+    <section id="croquis-sede">
+      <h2>Croquis de la sede UG DEM Yuriria </h2>
+      <ul id="mapa"></ul>
+      <button onclick="window.location.href='mapa.html'">Ver Croquis Del DEM</button>
+    </section>
+ 
+ 
+    </div>
+  </main>
+ 
+  <div id="hb-carrusel">
+  <div class="hb-carousel">
+    <a id="hbCarouselLink" href="#" target="_blank" rel="noopener">
+      <img id="hbCarouselImg" src="" alt="Imagen destacada" loading="lazy">
+    </a>
+    <div class="hb-dots" aria-hidden="true"></div>
+ 
+    <!-- FLECHAS -->
+    <button class="hb-arrow hb-prev" type="button" aria-label="Anterior">❮</button>
+    <button class="hb-arrow hb-next" type="button" aria-label="Siguiente">❯</button>
+  </div>
+</div>
+  <footer>
+    <p>&copy; Proyecto Helping Bee Desarrollo De Software</p>
+  </footer>
+ 
+  <script src="../js/main.js" defer></script>
+
+
+  <!-- BUZÓN -->
+
+  <!-- Botón flotante -->
+  <button id="btn-buzon-flotante" class="btn-buzon-flotante">
+    Contáctanos
+  </button>
+ 
+  <!-- Ventana del buzón -->
+  <div id="buzon-dudas" class="buzon-cerrado">
+    <div class="buzon-header">
+      <h3>Contáctanos</h3>
+      <button id="btn-cerrar-buzon" class="btn-cerrar-buzon">✕</button>
+    </div>
+ 
+    <p style="font-size: 0.9rem; color:#03355e; margin-bottom:10px;">
+      Si tienes dudas o sugerencias para nuestra página puedes enviarnos un correo a:
+    </p>
+ 
+    <a href="mailto:helpingbeeug@gmail.com"
+       style="font-weight:bold; color:#01297f; font-size:1rem; text-decoration:underline;">
+       helpingbeeug@gmail.com
+    </a>
+ 
+    <p style="margin-top: 10px; font-size:0.8rem; color:#555;">
+      Click aquí para abrir tu cliente de correo electrónico y enviarnos un mensaje.
+    </p>
+  </div>
+ 
+  <!-- Archivos del buzón -->
+  <link rel="stylesheet" href="../css/buzon.css">
+  <script src="../js/buzon.js"></script>
+
+  <!--  BUZÓN AQUÍ -->
+
+  <script src="../VISTA/subbtnserv.js" defer></script>
+ <script src="../VISTA/subbtndoc.js" defer></script>
+
+</body>
+</html>
+

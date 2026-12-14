@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Planta Baja</title>
+    <link rel="stylesheet" href="../css/stylesServplantabaja.css">
+</head>
+<body>
+
+<section id="ServiciosPlantaBaja">
+    <h2>Servicios disponibles en Planta Baja</h2>
+
+    <div id="contenedor-planta-baja">
+        <div class="cargando" id="cargando">
+            Cargando servicios de planta baja...
+        </div>
+    </div>
+</section>
+
+<script>
+function cargarServiciosPlantaBaja() {
+    fetch("../php/SERV_planta_baja.php")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(servicios => {
+            const contenedor = document.getElementById("contenedor-planta-baja");
+
+            if (servicios.length === 0) {
+                contenedor.innerHTML = '<div class="error">No hay servicios registrados en planta baja.</div>';
+                return;
+            }
+
+            let tablaHTML = `
+                <table class="Tabla-Servicio">
+                    <thead>
+                        <tr>
+                            <th>Servicio</th>
+                            <th>Descripción</th>
+                            <th>Requisitos</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            servicios.forEach(serv => {
+                tablaHTML += `
+                    <tr>
+                        <td>${serv.Nombre_Servicio}</td>
+                        <td>${serv.Descripcion || 'No disponible'}</td>
+                        <td>${serv.Requisitos || 'No especificado'}</td>
+                        
+                    </tr>
+                `;
+            });
+
+            tablaHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            contenedor.innerHTML = tablaHTML;
+        })
+        .catch(error => {
+            document.getElementById("contenedor-planta-baja").innerHTML =
+                `<div class="error">Error al cargar datos: ${error.message}</div>`;
+        });
+}
+
+document.addEventListener("DOMContentLoaded", cargarServiciosPlantaBaja);
+</script>
+
+
+<button class="btn-volver" onclick="window.location.href='index.html'">Volver</button>
+
+</body>
+</html>

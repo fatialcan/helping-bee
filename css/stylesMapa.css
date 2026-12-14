@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-image: url("../img/edificiocentralug.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  color: #000;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 37, 82, 0.7);
+  z-index: -1;
+}
+/*
+header {
+  text-align: center;
+  margin-top: 40px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #f8c024;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}*/
+
+header {
+    text-align: center;
+    margin: 60px 0 40px 0;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 2.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.mapa-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  margin: 3rem auto;
+  padding: 2rem;
+  max-width: 1000px;
+  width: 90%;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.mapa-controles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 250px;
+}
+
+.floor-btn {
+  background: #03355e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  width: 200px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.floor-btn:hover {
+  background: #01478a;
+}
+
+/* Botón activo */
+.floor-btn.is-active {
+  background: #f8c024;
+  color: #ffffff;
+  font-weight: bold;
+  transform: scale(1.03);
+  box-shadow: 0 0 10px rgba(248, 192, 36, 0.5);
+}
+
+.info-ayuda {
+  font-size: 0.9rem;
+  color: #002f6c;
+  text-align: center;
+  max-width: 250px;
+}
+
+.volver {
+  background: #03355e;
+  color: rgb(241, 241, 241);
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  width: 150px;
+}
+
+.volver:hover {
+  background: #01297f;
+}
+
+.mapa-visor {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.visor-inner {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.visor-inner img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+#visorCaption {
+  margin-top: 0.8rem;
+  font-weight: bold;
+  color: #002f6c;
+}
+
+/* === RESPONSIVIDAD (Media Queries) === */
+/* 1. Ajustes para Tabletas y Teléfonos Grandes (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Header */
+    header h1 {
+        font-size: 1.8rem; 
+        margin-top: 20px;
+    }
+    
+    /* Contenedor principal */
+    .mapa-layout {
+       
+        flex-direction: column; 
+        align-items: center;
+        padding: 1rem; 
+        margin: 1.5rem auto;
+        width: 95%; /* Ocupa un poco más de ancho */
+    }
+
+    /* Columna de controles */
+    .mapa-controles {
+        width: 100%; 
+        min-width: unset; 
+        order: 2; 
+    }
+
+    /* Botones de planta */
+    .floor-btn {
+        width: 90%; /* Los botones ocupan más ancho para ser fáciles de tocar */
+        max-width: 300px; 
+    }
+
+    /* Visor del mapa */
+    .mapa-visor {
+        width: 100%; /* Ocupa todo el ancho del contenedor */
+        order: 1; /* Mantenemos el mapa arriba */
+        margin-bottom: 20px; /* Separación después del mapa */
+    }
+    
+    .visor-inner {
+        max-width: 100%; /* La imagen puede usar el ancho completo */
+        padding: 0.5rem;
+    }
+    
+    #visorCaption {
+        font-size: 0.9rem;
+    }
+}
+
+/* 2. Ajustes para Teléfonos Pequeños (max-width: 480px) */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .mapa-layout {
+        padding: 0.8rem;
+        gap: 1rem;
+    }
+    
+    .floor-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .info-ayuda {
+        font-size: 0.8rem;
+    }
+    
+    .volver {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.95rem;
+        width: 120px;
+    }
+}
+
+.visor-inner {
+  position: relative;
+}
+
+.boton_fullscreen {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.6rem;
+  background: rgba(255,255,255,0.8);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 20;
+}

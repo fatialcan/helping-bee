@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docentes - Helping Bee</title>
+    <link rel="stylesheet" href="css/stylesCarreras.css">   
+    <link rel="stylesheet" href="css/menuLateral.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+</head>
+
+
+<body>
+    <!-- Encabezado con línea azul -->
+    <div class="header">
+        <div class="header-text">
+            <h1>Elige tu carrera 🐝</h1>
+            <h2>Sede Yuriria</h2>
+        </div>
+    </div>
+
+    <div id="menu-placeholder"></div>
+    
+    <main>
+        <!-- Lista de carreras en formato vertical -->
+        <div class="carreras-lista">
+            <button class="btn-carrera" onclick="window.location.href='sistemas.html'">
+                Lic. Ingeniería en Sistemas Computacionales
+            </button>
+           <button class="btn-carrera" onclick="window.location.href='LEI.html'">
+                Lic. Enseñanza del inglés
+            </button>
+            <button class="btn-carrera" onclick="window.location.href='AUTO.html'">
+                Lic. Ingeniería en Automatización industrial
+            </button>
+            <button class="btn-carrera" onclick="seleccionarCarrera('Gestion')">
+                Lic. Gestión Empresarial
+            </button>
+        </div>
+
+        <p id="infoCarrera"></p>
+
+        <button class="btn-volver" onclick="window.location.href='index.html'">Volver</button>
+    </main>
+
+    <script src="js/main.js" defer></script>
+    <script src="./js/menuLateral.js"></script>
+
+</body>
+</html>

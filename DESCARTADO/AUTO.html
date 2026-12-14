@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Docentes - Sistemas</title>
+    <link rel="stylesheet" href="css/stylesListaDoc.css">
+</head>
+<body>
+    
+    <section id="listado-docentes">
+        <h2>Listado de Docentes: Lic.Ingenieria en Automatización Industrial</h2>
+        
+        <div id="contenedor-tabla">
+            <div class="cargando" id="cargando">
+                Cargando listado de docentes...
+            </div>
+        </div>
+    </section>
+
+    <script>
+       // Función para cargar los docentes
+function cargarDocentes() {
+    console.log('Iniciando carga de docentes...');
+    
+    fetch("./php/AUTO.php")
+        .then(response => {
+            console.log('Respuesta recibida:', response);
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status} ${response.statusText}`);
+            }
+            return response.json();
+        })
+        .then(docentes => {
+            console.log('Datos recibidos:', docentes);
+            const contenedor = document.getElementById('contenedor-tabla');
+            
+            if (docentes.length === 0) {
+                contenedor.innerHTML = '<div class="error">No hay docentes registrados</div>';
+                return;
+            }
+            
+            let tablaHTML = `
+                <table class="tabla-docentes">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo Institucional</th>
+                            <th>Extensión de Teléfono</th>
+                            <th>Nombramiento</th>
+                            <th>Cubículo</th>
+                            <th>NUE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            docentes.forEach(docente => {
+                tablaHTML += `
+                    <tr>
+                        <td>${docente.Nombre || 'N/A'}</td>
+                        <td>${docente.Correo_institucional || 'N/A'}</td>
+                        <td>${docente.Extension_ || 'N/A'}</td>
+                        <td>${docente.Nombramiento || 'N/A'}</td>
+                        <td>${docente.Cubiculo || 'N/A'}</td>
+                        <td>${docente.NUE || 'N/A'}</td>
+                    </tr>
+                `;
+            });
+            
+            tablaHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            contenedor.innerHTML = tablaHTML;
+        })
+        .catch(error => {
+            console.error('Error completo:', error);
+            document.getElementById('contenedor-tabla').innerHTML = 
+                `<div class="error">Error al cargar el listado de docentes: ${error.message}</div>`;
+        });
+}
+    cargarDocentes();
+    </script> 
+
+<button class="btn-volver btn-auto" onclick="window.location.href='Inicio_carreras.html'">Volver</button>
+
+</body>
+</html>

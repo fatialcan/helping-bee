@@ -1,0 +1,118 @@
+/* ===== Layout general de la vista de segunda planta ===== */
+
+.contenedor-principal {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  box-sizing: border-box;
+}
+
+/* Tarjeta principal centrada */
+#docentes-segunda-planta {
+  background: rgba(255, 255, 255, 0.97);
+  width: 100%;
+  max-width: 1000px;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  border: 4px solid #f6c23e; /* amarillo */
+  padding: 26px 34px 30px;
+  box-sizing: border-box;
+  margin-top: 20px;
+}
+
+/* Título y texto */
+#docentes-segunda-planta h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin: 0 0 10px;
+  color: #1a202c;
+}
+
+#docentes-segunda-planta p {
+  font-size: 0.96rem;
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: #4a5568;
+}
+
+/* Mensaje de “cargando” */
+#docentes-segunda-planta .cargando {
+  text-align: center;
+  padding: 18px 10px;
+  font-size: 0.95rem;
+  color: #2c5282;
+}
+
+/* ===== Tabla solo para esta sección ===== */
+
+#docentes-segunda-planta .tabla-docentes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #ffffff; /* blanco sólido para no ver el fondo */
+}
+
+/* Encabezados */
+#docentes-segunda-planta .tabla-docentes thead th {
+  background: #003b6f; /* azul oscuro */
+  color: #ffffff;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #002543;
+}
+
+/* Celdas */
+#docentes-segunda-planta .tabla-docentes th,
+#docentes-segunda-planta .tabla-docentes td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1a202c;           /* texto oscuro */
+}
+
+/* Filas */
+#docentes-segunda-planta .tabla-docentes tbody tr {
+  background: #ffffff;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+#docentes-segunda-planta .tabla-docentes tbody tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+/* Hover */
+#docentes-segunda-planta .tabla-docentes tbody tr:hover {
+  background: #edf2ff;
+  transform: translateY(-1px);
+}
+
+/* Botón volver */
+.btn-volver {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 8px 32px;
+  border-radius: 999px;
+  border: none;
+  background: #003b6f;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-volver:hover {
+  background: #0056a3;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Footer claro para que no se pierda */
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  margin-bottom: 10px;
+}
